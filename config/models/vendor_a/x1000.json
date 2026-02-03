@@ -1,0 +1,100 @@
+{
+  "model": {
+    "name": "X1000",
+    "vendor": "VendorA",
+    "series": "X",
+    "inherit_from": "vendor_a/series_x"
+  },
+  "hardware": {
+    "pcie": {
+      "slots": [
+        {
+          "bdf": "0000:00:01.0",
+          "slot": "1-1",
+          "layer": 1,
+          "position": 1,
+          "type": "pcie_x8"
+        },
+        {
+          "bdf": "0000:00:02.0",
+          "slot": "1-2",
+          "layer": 1,
+          "position": 2,
+          "type": "pcie_x8"
+        }
+      ]
+    }
+  },
+  "netdev": {
+    "auto_detect_cards": true,
+    "card_database": "card_database.json",
+    "naming": {
+      "scheme": "ethXYZ",
+      "auto_assign": true
+    },
+    "manual_cards": []
+  },
+  "hwmon": {
+    "sensors": {
+      "psu": {
+        "type": "pmbus",
+        "count": 2,
+        "path_pattern": "/sys/class/hwmon/hwmon*/device/name",
+        "name_match": "dps-",
+        "monitors": ["temp", "voltage", "current", "power"],
+        "thresholds": {
+          "temp_critical": 80,
+          "temp_warning": 70
+        }
+      },
+      "fan": {
+        "type": "generic",
+        "count": 4,
+        "path_pattern": "/sys/class/hwmon/hwmon*/name",
+        "name_match": "fan",
+        "monitors": ["rpm"],
+        "thresholds": {
+          "rpm_min": 1000
+        }
+      },
+      "nic": {
+        "type": "nic_temp",
+        "path_pattern": "/sys/class/hwmon/hwmon*/name",
+        "name_match": "i40e",
+        "monitors": ["temp"]
+      }
+    }
+  },
+  "bypass": {
+    "enable": true,
+    "vendor_impl": "lanner",
+    "devices": [
+      {
+        "slot": "1-1",
+        "interface": "eth111",
+        "sysfs_path": "/sys/class/net/eth111/device/bypass",
+        "mode": "fail-open",
+        "heartbeat_interval": 1000
+      }
+    ]
+  },
+  "irq": {
+    "affinity": {
+      "eth111": {
+        "mode": "manual",
+        "cpus": [2, 3, 4, 5]
+      },
+      "eth121": {
+        "mode": "auto",
+        "numa_node": 0
+      }
+    }
+  },
+  "rps": {
+    "overrides": {
+      "eth111": {
+        "cpus": "0x0f"
+      }
+    }
+  }
+}

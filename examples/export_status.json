@@ -1,0 +1,133 @@
+{
+  "model": "X1000",
+  "vendor": "VendorA",
+  "timestamp": "2026-02-03T10:30:00.123456",
+  "netdev": {
+    "interfaces": {
+      "eth0": {
+        "exists": true,
+        "operstate": "up",
+        "link": true,
+        "speed": 1000,
+        "duplex": "full",
+        "mtu": 1500,
+        "mac": "00:11:22:33:44:55",
+        "statistics": {
+          "rx_packets": 123456,
+          "tx_packets": 654321,
+          "rx_bytes": 98765432,
+          "tx_bytes": 87654321,
+          "rx_errors": 0,
+          "tx_errors": 0,
+          "rx_dropped": 0,
+          "tx_dropped": 0
+        }
+      },
+      "eth111": {
+        "exists": true,
+        "operstate": "up",
+        "link": true,
+        "speed": 10000,
+        "duplex": "full",
+        "mtu": 1500,
+        "mac": "00:11:22:33:44:66"
+      }
+    }
+  },
+  "hwmon": {
+    "psu": [
+      {
+        "id": 0,
+        "name": "PSU0",
+        "present": true,
+        "status": "ok",
+        "temperature": 45.5,
+        "voltage": 12.1,
+        "current": 5.2,
+        "power": 62.92
+      },
+      {
+        "id": 1,
+        "name": "PSU1",
+        "present": true,
+        "status": "ok",
+        "temperature": 46.2,
+        "voltage": 12.0,
+        "current": 5.1,
+        "power": 61.2
+      }
+    ],
+    "fan": [
+      {
+        "id": 0,
+        "rpm": 3500,
+        "status": "ok"
+      },
+      {
+        "id": 1,
+        "rpm": 3600,
+        "status": "ok"
+      },
+      {
+        "id": 2,
+        "rpm": 3450,
+        "status": "ok"
+      },
+      {
+        "id": 3,
+        "rpm": 3550,
+        "status": "ok"
+      }
+    ],
+    "thermal": {
+      "cpu": {
+        "cores": [55.0, 56.0, 54.0, 57.0, 55.5, 56.5, 54.5, 57.5],
+        "max": 57.5,
+        "avg": 55.75
+      },
+      "system": 42.0,
+      "nic": {
+        "eth111": 65.0,
+        "eth112": 64.5,
+        "eth121": 62.0,
+        "eth122": 61.5
+      }
+    }
+  },
+  "bypass": {
+    "eth111": {
+      "enabled": true,
+      "mode": "fail-open",
+      "heartbeat": 1000,
+      "status": "normal"
+    }
+  },
+  "irq": {
+    "eth111": {
+      "irqs": [45, 46, 47, 48],
+      "affinity": {
+        "45": "0x04",
+        "46": "0x08",
+        "47": "0x10",
+        "48": "0x20"
+      }
+    },
+    "eth121": {
+      "irqs": [50, 51],
+      "affinity": {
+        "50": "0x0c",
+        "51": "0x30"
+      }
+    }
+  },
+  "rps": {
+    "eth111": {
+      "queues": {
+        "rx-0": "0x0f",
+        "rx-1": "0x0f",
+        "rx-2": "0x0f",
+        "rx-3": "0x0f"
+      }
+    }
+  }
+}

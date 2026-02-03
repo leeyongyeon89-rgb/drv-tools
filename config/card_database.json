@@ -1,0 +1,147 @@
+{
+  "cards": [
+    {
+      "vendor_id": "8086",
+      "device_id": "1521",
+      "subsystem_vendor": "*",
+      "subsystem_device": "*",
+      "name": "Intel I350 Gigabit Ethernet",
+      "driver": "igb",
+      "speed": "1G",
+      "media": "copper",
+      "ports_per_device": 1,
+      "typical_ports": 4,
+      "description": "1G 4-port Copper"
+    },
+    {
+      "vendor_id": "8086",
+      "device_id": "1528",
+      "subsystem_vendor": "*",
+      "subsystem_device": "*",
+      "name": "Intel I350 Gigabit Fiber",
+      "driver": "igb",
+      "speed": "1G",
+      "media": "fiber",
+      "ports_per_device": 1,
+      "typical_ports": 4,
+      "description": "1G 4-port Fiber"
+    },
+    {
+      "vendor_id": "8086",
+      "device_id": "1572",
+      "subsystem_vendor": "*",
+      "subsystem_device": "*",
+      "name": "Intel X710 10GbE",
+      "driver": "i40e",
+      "speed": "10G",
+      "media": "fiber",
+      "ports_per_device": 1,
+      "typical_ports": 4,
+      "description": "10G 4-port Fiber (SFP+)"
+    },
+    {
+      "vendor_id": "8086",
+      "device_id": "1583",
+      "subsystem_vendor": "*",
+      "subsystem_device": "*",
+      "name": "Intel XL710 40GbE",
+      "driver": "i40e",
+      "speed": "40G",
+      "media": "fiber",
+      "ports_per_device": 1,
+      "typical_ports": 2,
+      "description": "40G 2-port Fiber (QSFP+)"
+    },
+    {
+      "vendor_id": "8086",
+      "device_id": "158b",
+      "subsystem_vendor": "*",
+      "subsystem_device": "*",
+      "name": "Intel E810 100GbE",
+      "driver": "ice",
+      "speed": "100G",
+      "media": "fiber",
+      "ports_per_device": 1,
+      "typical_ports": 2,
+      "description": "100G 2-port Fiber (QSFP28)"
+    },
+    {
+      "vendor_id": "15b3",
+      "device_id": "1013",
+      "subsystem_vendor": "*",
+      "subsystem_device": "*",
+      "name": "Mellanox ConnectX-4",
+      "driver": "mlx5_core",
+      "speed": "25G",
+      "media": "fiber",
+      "ports_per_device": 1,
+      "typical_ports": 2,
+      "description": "25G 2-port Fiber (SFP28)"
+    },
+    {
+      "vendor_id": "15b3",
+      "device_id": "1017",
+      "subsystem_vendor": "*",
+      "subsystem_device": "*",
+      "name": "Mellanox ConnectX-5",
+      "driver": "mlx5_core",
+      "speed": "100G",
+      "media": "fiber",
+      "ports_per_device": 1,
+      "typical_ports": 2,
+      "description": "100G 2-port Fiber (QSFP28)"
+    },
+    {
+      "vendor_id": "8086",
+      "device_id": "10fb",
+      "subsystem_vendor": "*",
+      "subsystem_device": "*",
+      "name": "Intel 82599ES 10GbE",
+      "driver": "ixgbe",
+      "speed": "10G",
+      "media": "fiber",
+      "ports_per_device": 1,
+      "typical_ports": 2,
+      "description": "10G 2-port Fiber (SFP+)"
+    },
+    {
+      "vendor_id": "8086",
+      "device_id": "10d3",
+      "subsystem_vendor": "*",
+      "subsystem_device": "*",
+      "name": "Intel 82574L Gigabit",
+      "driver": "e1000e",
+      "speed": "1G",
+      "media": "copper",
+      "ports_per_device": 1,
+      "typical_ports": 1,
+      "description": "1G 1-port Copper"
+    }
+  ],
+  "driver_modules": {
+    "igb": {
+      "module": "igb",
+      "description": "Intel(R) Gigabit Ethernet"
+    },
+    "i40e": {
+      "module": "i40e",
+      "description": "Intel(R) Ethernet Connection XL710"
+    },
+    "ice": {
+      "module": "ice",
+      "description": "Intel(R) Ethernet Connection E800"
+    },
+    "ixgbe": {
+      "module": "ixgbe",
+      "description": "Intel(R) 10GbE PCI Express"
+    },
+    "e1000e": {
+      "module": "e1000e",
+      "description": "Intel(R) PRO/1000 Network"
+    },
+    "mlx5_core": {
+      "module": "mlx5_core",
+      "description": "Mellanox ConnectX-4/5"
+    }
+  }
+}

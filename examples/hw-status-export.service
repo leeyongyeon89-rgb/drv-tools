@@ -1,0 +1,14 @@
+[Unit]
+Description=Hardware Status Export
+After=hw-init.service
+Requires=hw-init.service
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/hw-init/model.conf
+ExecStart=/usr/local/bin/hw-init export --model ${PRODUCT_MODEL}
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

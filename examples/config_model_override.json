@@ -1,0 +1,17 @@
+{
+  "model": {
+    "name": "X1000-PSU-V2",
+    "base_model": "vendor_a/x1000",
+    "override_reason": "Different PSU model"
+  },
+  "hwmon": {
+    "sensors": {
+      "psu": {
+        "name_match": "acbel-",
+        "thresholds": {
+          "temp_critical": 85
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "model": {
+    "name": "X1000",
+    "vendor": "VendorA",
+    "series": "X",
+    "inherit_from": "vendor_a/series_x"
+  },
+  "hardware": {
+    "cpu": {
+      "cores": 8,
+      "numa_nodes": 1
+    },
+    "pcie": {
+      "bridges": [
+        {
+          "bdf": "0000:00:01.0",
+          "slot": "1-1",
+          "layer": 1,
+          "position": 1
+        },
+        {
+          "bdf": "0000:00:02.0",
+          "slot": "1-2",
+          "layer": 1,
+          "position": 2
+        }
+      ]
+    }
+  },
+  "netdev": {
+    "enable": true,
+    "naming_scheme": "ethXYZ",
+    "on_board": [
+      {
+        "mac": "auto",
+        "name": "eth0",
+        "role": "management"
+      },
+      {
+        "mac": "auto",
+        "name": "eth1",
+        "role": "management"
+      }
+    ],
+    "pcie_cards": [
+      {
+        "slot": "1-1",
+        "driver": "igb",
+        "ports": 4,
+        "names": ["eth111", "eth112", "eth113", "eth114"]
+      },
+      {
+        "slot": "1-2",
+        "driver": "i40e",
+        "ports": 2,
+        "names": ["eth121", "eth122"]
+      }
+    ]
+  },
+  "hwmon": {
+    "enable": true,
+    "sensors": {
+      "psu": {
+        "type": "pmbus",
+        "count": 2,
+        "path_pattern": "/sys/class/hwmon/hwmon*/device/name",
+        "name_match": "dps-",
+        "monitors": ["temp", "voltage", "current", "power"],
+        "thresholds": {
+          "temp_critical": 80,
+          "temp_warning": 70
+        }
+      },
+      "fan": {
+        "type": "generic",
+        "count": 4,
+        "path_pattern": "/sys/class/hwmon/hwmon*/name",
+        "name_match": "fan",
+        "monitors": ["rpm"],
+        "thresholds": {
+          "rpm_min": 1000
+        }
+      },
+      "cpu": {
+        "type": "coretemp",
+        "path_pattern": "/sys/class/hwmon/hwmon*/name",
+        "name_match": "coretemp",
+        "monitors": ["temp"],
+        "thresholds": {
+          "temp_critical": 90,
+          "temp_warning": 75
+        }
+      },
+      "system": {
+        "type": "system_temp",
+        "path_pattern": "/sys/class/hwmon/hwmon*/name",
+        "name_match": "it87",
+        "monitors": ["temp"]
+      },
+      "nic": {
+        "type": "nic_temp",
+        "path_pattern": "/sys/class/hwmon/hwmon*/name",
+        "name_match": "i40e",
+        "monitors": ["temp"]
+      }
+    }
+  },
+  "bypass": {
+    "enable": true,
+    "vendor_impl": "lanner",
+    "devices": [
+      {
+        "slot": "1-1",
+        "interface": "eth111",
+        "sysfs_path": "/sys/class/net/eth111/device/bypass",
+        "mode": "fail-open",
+        "heartbeat_interval": 1000
+      }
+    ]
+  },
+  "irq": {
+    "enable": true,
+    "strategy": "numa-local",
+    "exclude_cores": [0, 1],
+    "affinity": {
+      "eth111": {
+        "mode": "manual",
+        "cpus": [2, 3, 4, 5]
+      },
+      "eth121": {
+        "mode": "auto",
+        "numa_node": 0
+      }
+    }
+  },
+  "rps": {
+    "enable": true,
+    "default_cpus": "0x3c",
+    "overrides": {
+      "eth111": {
+        "cpus": "0x0f"
+      }
+    }
+  },
+  "export": {
+    "enable": true,
+    "format": "json",
+    "output_path": "/var/run/hw-status.json",
+    "update_interval": 5
+  }
+}

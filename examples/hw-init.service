@@ -1,0 +1,12 @@
+[Unit]
+Description=Network Appliance Hardware Initialization
+Before=network-pre.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/hw-init/model.conf
+ExecStart=/usr/local/bin/hw-init init --model ${PRODUCT_MODEL}
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,66 @@
+{
+  "model": {
+    "name": "Series X (Base)",
+    "vendor": "VendorA",
+    "series": "X",
+    "description": "Series X common configuration"
+  },
+  "hardware": {
+    "cpu": {
+      "cores": 8,
+      "numa_nodes": 1
+    }
+  },
+  "netdev": {
+    "enable": true,
+    "naming_scheme": "ethXYZ",
+    "on_board": [
+      {
+        "mac": "auto",
+        "name": "eth0",
+        "role": "management"
+      },
+      {
+        "mac": "auto",
+        "name": "eth1",
+        "role": "management"
+      }
+    ]
+  },
+  "hwmon": {
+    "enable": true,
+    "sensors": {
+      "cpu": {
+        "type": "coretemp",
+        "name_match": "coretemp",
+        "monitors": ["temp"],
+        "thresholds": {
+          "temp_critical": 90,
+          "temp_warning": 75
+        }
+      },
+      "system": {
+        "type": "system_temp",
+        "name_match": "it87",
+        "monitors": ["temp"]
+      }
+    }
+  },
+  "irq": {
+    "enable": true,
+    "strategy": "numa-local",
+    "exclude_cores": [0, 1],
+    "affinity": {}
+  },
+  "rps": {
+    "enable": true,
+    "default_cpus": "0x3c",
+    "overrides": {}
+  },
+  "export": {
+    "enable": true,
+    "format": "json",
+    "output_path": "/var/run/hw-status.json",
+    "update_interval": 5
+  }
+}
